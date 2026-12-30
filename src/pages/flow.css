@@ -1,0 +1,44 @@
+/* Same dark look as the Process section, in light and dark mode */
+.flow-dark {
+  --bg-primary: #060a14; --bg-secondary: #060a14; --bg-card: #0b101c;
+  --text-primary: #fff; --text-secondary: #a5a9b5; --mid: #a5a9b5;
+  --border-color: rgba(255,255,255,.09); --border: rgba(255,255,255,.09);
+  background: #060a14; color: #fff; padding: 5rem 0;
+}
+.flow-dark .pd-section, .flow-dark .sustain-intro, .flow-dark .sustain-cards { background: transparent; }
+.flow-dark .pd-section { padding-top: 0; }
+.flow-dark .pd-section-title, .flow-dark .section-title, .flow-dark h3 { color: #fff; }
+.flow-dark .sustain-card { background: var(--bg-card); border: 1px solid var(--border); box-shadow: none; }
+.flow-dark .sustain-card-number { display: none; }
+.flow-sustain { padding-top: 2rem; }
+.flow-dark .shape-card p, .flow-dark .shapes-tab:not(.active), .flow-dark .shapes-tab:not(.active) span { color: #fff; }
+
+/* About */
+.flow-about .about-intro, .flow-about .missions-section, .flow-about .faq-section { background: transparent; }
+.flow-about { padding: 2rem 0; }
+.flow-about .about-text p, .flow-about .faq-header p, .flow-about .faq-a p, .flow-about .mission-item p { color: #a5a9b5; }
+.flow-about .faq-header h2, .flow-about .faq-q, .flow-about .mission-item h4 { color: #fff; }
+.flow-about .mission-item, .flow-about .faq-item { background: #0b101c; border-color: rgba(255,255,255,.09); }
+.flow-about .faq-q { padding-inline: 16px; }
+.flow-about .faq-a p { padding-inline: 16px; margin-left: 0; margin-right: 0; }
+
+/* Why choose us, under Our Story */
+.flow-about .why-section { background: transparent; }
+.flow-about .why-card { background: #0b101c; border-color: rgba(255,255,255,.09); }
+.flow-about .why-section .section-title, .flow-about .why-card h3 { color: #fff; }
+.flow-about .why-card p, .flow-about .why-cta { color: #a5a9b5; }
+
+/* Contact */
+.flow-contact .contact-layout { background: transparent; padding-top: 2rem; padding-bottom: 2rem; }
+.flow-contact .contact-sub, .flow-contact .recaptcha-notice { color: #a5a9b5; }
+.flow-contact .recaptcha-notice a { color: #c4aa63; }
+.flow-contact .form-field input, .flow-contact .form-field select, .flow-contact .form-field textarea {
+  background-color: #0b101c; color: #fff; border-color: rgba(255,255,255,.14);
+}
+.flow-contact .form-field input:focus, .flow-contact .form-field select:focus, .flow-contact .form-field textarea:focus { border-color: #c4aa63; }
+.flow-contact .form-field input.error, .flow-contact .form-field select.error, .flow-contact .form-field textarea.error { border-color: var(--red); }
+.flow-contact .form-field option { background: #0b101c; color: #fff; }
+
+/* Landing spot for the flying can */
+.about__can-3d { position: relative; width: 100%; height: 520px; }
+@media (max-width: 900px) { .about__can-3d { height: 380px; } }

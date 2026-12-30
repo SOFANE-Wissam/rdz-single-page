@@ -1,0 +1,267 @@
+/* =====================================================
+   WINTER MODE — soft snow, icy light, hanging snowflakes
+   ===================================================== */
+
+/* ---------- Falling snow ---------- */
+.winter-snow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;      /* JS shortens it so flakes stop at the footer's top line */
+  z-index: 1040;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snow-flake {
+  position: absolute;
+  top: -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, rgba(226, 240, 255, 0.85) 45%, rgba(190, 220, 255, 0) 100%);
+  box-shadow: 0 0 6px rgba(190, 225, 255, 0.8);
+  animation-name: snowFall, snowSway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+
+.snow-flake--glyph {
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #e6f3ff;
+  filter: drop-shadow(0 0 4px rgba(170, 215, 255, 0.9));
+}
+
+.snow-flake--glyph svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes snowFall {
+  from { top: -40px; }
+  to   { top: 105vh; }
+}
+
+@keyframes snowSway {
+  from { transform: translateX(calc(var(--drift) * -1)); }
+  to   { transform: translateX(var(--drift)); }
+}
+
+/* ---------- Icy light line under the navbar ---------- */
+.winter-frost {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 1045;
+  pointer-events: none;
+}
+
+.winter-frost-line {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    rgba(186, 224, 255, 0) 0%,
+    rgba(186, 224, 255, 0.85) 20%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(186, 224, 255, 0.85) 80%,
+    rgba(186, 224, 255, 0) 100%);
+  box-shadow: 0 0 10px 2px rgba(160, 210, 255, 0.55),
+              0 6px 22px rgba(160, 210, 255, 0.25);
+  animation: frostBreathe 5s ease-in-out infinite alternate;
+}
+
+.winter-spark {
+  position: absolute;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 3px rgba(200, 230, 255, 0.95);
+  opacity: 0;
+  animation: sparkTwinkle 3.4s ease-in-out infinite;
+}
+
+@keyframes frostBreathe {
+  from { opacity: 0.65; }
+  to   { opacity: 1; }
+}
+
+@keyframes sparkTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50%      { opacity: 1; transform: scale(1.2); }
+}
+
+/* ---------- Hanging snowflakes ---------- */
+.winter-ornaments {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  z-index: 1050;
+  pointer-events: none;
+}
+
+.winter-hang {
+  position: fixed;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: hangSway 4.6s ease-in-out infinite alternate;
+}
+
+.winter-hang--a { right: 9%;  animation-duration: 4.6s; }
+.winter-hang--b { right: 4%;  animation-duration: 5.4s; animation-delay: -2s; }
+
+.winter-thread {
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(220, 238, 255, 0.2), rgba(220, 238, 255, 0.9));
+}
+.winter-hang--a .winter-thread { height: 74px; }
+.winter-hang--b .winter-thread { height: 112px; }
+
+.winter-ornament {
+  color: #eaf5ff;
+  filter: drop-shadow(0 0 6px rgba(170, 215, 255, 0.95))
+          drop-shadow(0 0 16px rgba(120, 190, 255, 0.55));
+  animation: ornamentGlow 3s ease-in-out infinite alternate;
+}
+.winter-hang--a .winter-ornament { width: 42px; height: 42px; }
+.winter-hang--b .winter-ornament { width: 30px; height: 30px; }
+
+.winter-ornament svg { width: 100%; height: 100%; display: block; }
+
+@keyframes hangSway {
+  from { transform: rotate(-4deg); }
+  to   { transform: rotate(4deg); }
+}
+
+@keyframes ornamentGlow {
+  from { opacity: 0.75; }
+  to   { opacity: 1; }
+}
+
+/* ---------- Hide while the mobile menu is open ---------- */
+body.menu-open .winter-snow,
+body.menu-open .winter-frost,
+body.menu-open .winter-ornaments {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .winter-frost { z-index: 2150; }
+  .winter-ornaments { z-index: 2160; }
+  .winter-hang--a .winter-thread { height: 78px; }
+  .winter-hang--b .winter-thread { height: 108px; }
+}
+
+/* ---------- Phone: navbar is 64px, fewer flakes, one ornament ---------- */
+@media (max-width: 480px) {
+  .winter-frost { top: 64px; }
+  .snow-flake:nth-child(n+16) { display: none; }
+  .winter-hang--b { display: none; }
+  .winter-hang--a { right: 6%; }
+  .winter-hang--a .winter-thread { height: 76px; }
+  .winter-hang--a .winter-ornament { width: 34px; height: 34px; }
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .winter-snow { display: none; }
+  .winter-hang,
+  .winter-ornament,
+  .winter-frost-line,
+  .winter-spark { animation: none; }
+  .winter-spark { opacity: 0.7; }
+}
+
+/* =====================================================
+   INTERACTIVE SNOW DRIFT (canvas covers the snow + the whole footer,
+   so the snowball can fall down through the footer)
+   ===================================================== */
+.winter-drift {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -220px;                /* room above the footer line for the snow, the ball and a built snowman */
+  bottom: 0;
+  z-index: 5;
+  pointer-events: none;       /* never blocks clicks on the page */
+}
+
+.winter-drift canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .winter-drift { top: -150px; }
+}
+
+/* =====================================================
+   SNOWMAN (stands in the snow on the left of the footer)
+   ===================================================== */
+.winter-snowman {
+  position: absolute;
+  left: 3.5%;
+  bottom: calc(100% + 14px);       /* base is sunk a little into the snow */
+  width: clamp(80px, 9.5vw, 170px);
+  z-index: 4;                      /* behind the snow canvas (5), so the snow hides its feet */
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(160, 205, 255, 0.35));
+  --lx: 0;
+  --ly: 0;
+}
+
+.winter-snowman svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sm-sway   { animation: smSway 5.5s ease-in-out infinite alternate; }
+.sm-head   { animation: smHead 6.5s ease-in-out infinite alternate; }
+.sm-arm-r  { animation: smWaveR 3.8s ease-in-out infinite alternate; }
+.sm-arm-l  { animation: smWaveL 4.6s ease-in-out infinite alternate; }
+.sm-tail   { animation: smTail 2.8s ease-in-out infinite alternate; }
+.sm-pom    { animation: smPom 3.2s ease-in-out infinite alternate; }
+.sm-eyes   { animation: smBlink 5.5s ease-in-out infinite; }
+
+/* the face glides a little toward the mouse */
+.sm-face {
+  transform: translate(calc(var(--lx) * 4px), calc(var(--ly) * 2.5px));
+  transition: transform 0.35s ease-out;
+}
+
+@keyframes smSway  { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
+@keyframes smHead  { from { transform: rotate(-3.5deg) translateY(0); } to { transform: rotate(3.5deg) translateY(-1.5px); } }
+@keyframes smWaveR { from { transform: rotate(8deg); }  to { transform: rotate(-14deg); } }
+@keyframes smWaveL { from { transform: rotate(-6deg); } to { transform: rotate(9deg); } }
+@keyframes smTail  { from { transform: rotate(-5deg); } to { transform: rotate(9deg); } }
+@keyframes smPom   { from { transform: translate(-1px, 0); } to { transform: translate(1.5px, -1.5px); } }
+@keyframes smBlink { 0%, 91%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.08); } }
+
+@media (max-width: 600px) {
+  .winter-snowman { left: 2%; bottom: calc(100% + 8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-sway, .sm-head, .sm-arm-r, .sm-arm-l, .sm-tail, .sm-pom, .sm-eyes { animation: none; }
+  .sm-face { transform: none; transition: none; }
+}

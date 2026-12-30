@@ -1,0 +1,3 @@
+/* Section banners: shorter than on a standalone page, no breadcrumb */
+.single-page section .breadcrumb { display: none; }
+.single-page section .inner-hero { height: 240px; padding-top: 0; }

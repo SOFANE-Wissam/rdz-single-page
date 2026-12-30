@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Block server-side scripts and private files
+Disallow: /send-mail.php
+Disallow: /PHPMailer/
+Disallow: /.well-known/
+Disallow: /assets/
+
+# Sitemap location
+Sitemap: https://rdz-aerosol.com/sitemap.xml
